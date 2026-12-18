@@ -1,258 +1,505 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dr. Rahul Hans - Academic Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic portfolio of Dr. Rahul Hans, Associate Professor in Computer Science and Engineering, working in AI-driven medical image analysis, machine learning and deep learning.">
+  <meta name="theme-color" content="#101c35">
+  <title>Dr. Rahul Hans | Academic & Research Portfolio</title>
   <style>
+    :root {
+      --navy: #101c35;
+      --navy-2: #172746;
+      --blue: #3976d5;
+      --blue-light: #eaf1ff;
+      --teal: #20a39e;
+      --ink: #202b3c;
+      --muted: #64748b;
+      --line: #e5eaf1;
+      --surface: #ffffff;
+      --page: #f5f7fb;
+      --shadow: 0 16px 45px rgba(16, 28, 53, .08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      padding: 0;
-      line-height: 1.6;
-      background: #f5f5f5;
-      color: #333;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.7;
     }
-    header {
-      background: #00274d;
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(16, 28, 53, .96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .nav-wrap {
+      min-height: 68px; display: flex; align-items: center;
+      justify-content: space-between; gap: 22px;
+    }
+    .brand { color: #fff; font-weight: 750; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { color: #dce7fa; font-size: .91rem; font-weight: 600; }
+
+    .hero {
       color: #fff;
-      padding: 20px;
-      text-align: center;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(32,163,158,.25), transparent 27%),
+        radial-gradient(circle at 12% 90%, rgba(57,118,213,.25), transparent 30%),
+        linear-gradient(135deg, var(--navy), #1b3157 72%, #173d59);
+      padding: 78px 0 72px;
     }
-    header img {
-      border-radius: 50%;
-      width: 150px;
-      height: 150px;
-      margin-top: 15px;
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 220px;
+      gap: 48px; align-items: center;
     }
-    nav {
-      background: #004080;
-      padding: 10px;
-      text-align: center;
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: #a9d9e2; text-transform: uppercase;
+      letter-spacing: 1.7px; font-size: .76rem; font-weight: 800;
     }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 15px;
-      font-weight: bold;
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--teal); }
+    h1 { margin: 14px 0 8px; font-size: clamp(2.4rem, 5vw, 4.25rem); line-height: 1.08; }
+    .role { color: #d7e4f8; font-size: 1.15rem; font-weight: 550; margin: 0 0 18px; }
+    .hero-summary { color: #d2dced; max-width: 760px; margin: 0; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 18px; border-radius: 10px; font-weight: 700;
+      border: 1px solid transparent;
     }
-    nav a:hover {
-      text-decoration: underline;
+    .btn-primary { color: #10203c; background: #fff; }
+    .btn-outline { color: #fff; border-color: rgba(255,255,255,.42); }
+    .profile-frame {
+      width: 196px; height: 196px; border-radius: 50%; padding: 7px;
+      background: linear-gradient(145deg, #8bd4d0, #5c8fe2);
+      box-shadow: 0 18px 50px rgba(0,0,0,.22); justify-self: end;
     }
-    section {
-      padding: 30px;
-      background: #fff;
-      margin: 20px auto;
-      width: 90%;
-      max-width: 1000px;
-      border-radius: 8px;
-      box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+    .profile-frame img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+      display: block; background: #e8edf5; border: 4px solid rgba(255,255,255,.9);
     }
-    h2 {
-      color: #00274d;
-      border-bottom: 2px solid #004080;
-      padding-bottom: 5px;
+
+    .quick-links { margin-top: -25px; position: relative; z-index: 2; }
+    .quick-card {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 15px; box-shadow: var(--shadow); overflow: hidden;
     }
-    ul {
-      text-align: justify;
+    .quick-card a {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 18px 12px; font-weight: 700; color: var(--navy);
+      border-right: 1px solid var(--line);
     }
-    .links a {
-      margin-right: 15px;
-      color: #c28b0a;
-      font-weight: bold;
+    .quick-card a:last-child { border-right: 0; }
+
+    main { padding: 34px 0 70px; }
+    section { margin-top: 30px; }
+    .section-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: clamp(22px, 4vw, 38px);
+      box-shadow: 0 7px 24px rgba(16,28,53,.035);
     }
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #00274d;
-      color: #fff;
-      margin-top: 20px;
+    .section-kicker {
+      color: var(--blue); text-transform: uppercase; letter-spacing: 1.5px;
+      font-size: .72rem; font-weight: 800; margin: 0 0 5px;
+    }
+    h2 { color: var(--navy); font-size: clamp(1.55rem, 3vw, 2rem); margin: 0 0 20px; }
+    h3 { color: var(--navy); margin: 0 0 8px; font-size: 1.08rem; }
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+
+    .research-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 24px;
+    }
+    .research-item {
+      padding: 18px; border: 1px solid var(--line); border-radius: 13px;
+      background: linear-gradient(180deg, #fff, #fbfcff);
+    }
+    .research-item .icon {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 11px; background: var(--blue-light); color: var(--blue);
+      font-size: 1.15rem; margin-bottom: 12px;
+    }
+    .research-item p { color: var(--muted); font-size: .92rem; margin: 0; }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
+    .tag {
+      background: #eef3fb; color: #29446c; border: 1px solid #e0e9f6;
+      border-radius: 999px; padding: 6px 11px; font-size: .84rem; font-weight: 650;
+    }
+    .collab {
+      background: linear-gradient(120deg, #f0f6ff, #f0fbfa);
+      border: 1px solid #dce9f5; border-left: 4px solid var(--teal);
+      border-radius: 13px; padding: 20px 22px; margin-top: 20px;
+    }
+
+    .publication-list { display: grid; gap: 0; }
+    .publication { padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .publication:first-child { padding-top: 0; }
+    .publication:last-child { border-bottom: 0; padding-bottom: 0; }
+    .publication-title { font-weight: 750; color: var(--navy); line-height: 1.5; }
+    .publication-meta { color: var(--muted); font-size: .91rem; margin-top: 5px; }
+    .publication-links { margin-top: 7px; font-size: .9rem; font-weight: 650; }
+    .status {
+      display: inline-block; margin-left: 7px; vertical-align: 1px;
+      padding: 2px 8px; border-radius: 999px; background: #fff4dc;
+      color: #8b5b00; font-size: .72rem; font-weight: 800;
+    }
+    .conference-list { padding-left: 20px; margin: 0; }
+    .conference-list li { padding: 0 0 13px 5px; }
+    .conference-list li:last-child { padding-bottom: 0; }
+    .conference-list strong { color: var(--navy); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .info-panel { border: 1px solid var(--line); border-radius: 13px; padding: 20px; }
+    .info-panel p { color: var(--muted); font-size: .94rem; }
+    .download-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding: 18px; border: 1px solid var(--line);
+      border-radius: 13px; background: #fbfcff;
+    }
+    .download-row strong { display: block; color: var(--navy); }
+    .download-row small { color: var(--muted); }
+    .download-btn {
+      flex-shrink: 0; background: var(--navy); color: #fff;
+      padding: 9px 14px; border-radius: 9px; font-weight: 700;
+    }
+    footer { background: var(--navy); color: #cbd6e8; padding: 28px 0; font-size: .9rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    footer a { color: #fff; }
+
+    @media (max-width: 800px) {
+      .nav-wrap { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 10px; }
+      .nav-links { gap: 10px 17px; }
+      .hero { padding: 55px 0 58px; }
+      .hero-grid { grid-template-columns: 1fr 145px; gap: 22px; }
+      .profile-frame { width: 140px; height: 140px; }
+      .research-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .profile-frame { grid-row: 1; justify-self: start; width: 118px; height: 118px; }
+      .quick-card { grid-template-columns: 1fr; }
+      .quick-card a { border-right: 0; border-bottom: 1px solid var(--line); justify-content: flex-start; padding-left: 22px; }
+      .quick-card a:last-child { border-bottom: 0; }
+      .research-grid, .two-col { grid-template-columns: 1fr; }
+      .download-row { align-items: flex-start; flex-direction: column; }
+      .nav-links a { font-size: .85rem; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Dr. Rahul Hans</h1>
-    <h3>Associate Professor | Researcher in Machine Learning, Deep Learning, Evolutionary Algorithms & Medical Imaging</h3>
-    <img src="rahul.jpg" alt="Rahul Hans Profile Photo">
-    <div class="links">
-      <a href="https://in.linkedin.com/in/dr-rahul-hans-765779229" target="_blank">LinkedIn</a>
-      <a href="https://scholar.google.com/citations?hl=en&user=2Tx04IcAAAAJ&view_op=list_works&sortby=pubdate" target="_blank">Google Scholar</a>
-      <a href="#downloads">Downloads</a>
+  <nav class="topbar" aria-label="Main navigation">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home">Dr. Rahul Hans</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#conferences">Conferences</a>
+        <a href="#collaboration">Collaboration</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Academic & Research Portfolio</div>
+        <h1>Dr. Rahul Hans</h1>
+        <p class="role">Associate Professor · Computer Science & Engineering · DAV University, Jalandhar</p>
+        <p class="hero-summary">
+          Researcher working at the intersection of artificial intelligence and medical image analysis,
+          with interests spanning MRI, mammography, CT and other medical imaging modalities.
+          My work brings together machine learning, deep learning and nature-inspired optimization
+          to investigate reliable computer-aided diagnosis.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#publications">Explore Publications</a>
+          <a class="btn btn-outline" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+      <div class="profile-frame">
+        <img src="rahul.jpg" alt="Portrait of Dr. Rahul Hans">
+      </div>
     </div>
   </header>
 
-  <nav>
-    <a href="#about">About Me</a>
-    <a href="#expertise">Expertise</a>
-    <a href="#publications">Publications</a>
-    <a href="#conferences">Conferences</a>
-    <a href="#collaboration">International Collaboration</a>
-    <a href="#downloads">Downloads</a>
-  </nav>
+  <div class="container quick-links">
+    <div class="quick-card">
+      <a href="https://scholar.google.com/citations?hl=en&user=2Tx04IcAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer">↗ Google Scholar</a>
+      <a href="https://in.linkedin.com/in/dr-rahul-hans-765779229" target="_blank" rel="noopener noreferrer">↗ LinkedIn</a>
+      <a href="#downloads">↓ Curriculum Vitae</a>
+    </div>
+  </div>
 
-  <section id="about">
-    <h2>About Me</h2>
-    <p> 
-      I am an <strong>Associate Professor</strong> in the Department of Computer Science and Engineering at DAV University, Jalandhar, Punjab, India, with over a decade 
-      of teaching and research experience. My expertise lies in <strong>Machine Learning, Deep Learning, Nature-Inspired Metaheuristic Algorithms, and Medical Image Analysis</strong>.   
-    </p>
-    
-    <p align="justify">
-      My Ph.D. research focused on <strong>developing innovative nature-inspired metaheuristic algorithms for feature selection in machine learning </strong>. I conducted extensive experiments 
-      on various standard datasets of different sizes to assess the performance of the algorithms. Subsequently, I applied these algorithms to challenging medical imaging problems, specifically 
-      breast density and breast mass classification in mammogram images to aid in the early detection and screening of breast abnormalities.
-      
-    </p>
-    <p align="justify">
+  <main class="container">
 
-    A notable highlight of my work is an international collaboration with <strong>Prof. Uwe Aickelin (University of Melbourne)</strong>, where we developed AI-based optimization models
-    that significantly enhanced the accuracy and reliability of diabetic retinopathy diagnosis. Building on this foundation, my research now focuses on creating adaptive, 
-    interpretable, and clinically deployable AI frameworks that integrate metaheuristic optimization, transfer learning, and vision transformer-based architectures. This 
-    approach addresses critical challenges in medical image analysis, including dataset bias, model generalizability, and robustness across heterogeneous clinical environments.
+    <section id="about" class="section-card">
+      <p class="section-kicker">Profile</p>
+      <h2>About Me</h2>
+      <p>
+        I am an <strong>Associate Professor</strong> in the Department of Computer Science and Engineering
+        at DAV University, Jalandhar, Punjab, India, with over a decade of teaching and research experience.
+        My academic and research interests include <strong>artificial intelligence, machine learning,
+        deep learning, nature-inspired metaheuristic algorithms and medical image analysis</strong>.
+      </p>
+      <p>
+        My Ph.D. research focused on the development of nature-inspired metaheuristic algorithms for
+        feature selection in machine learning. I evaluated these algorithms on standard datasets and
+        subsequently explored their application to medical imaging problems, particularly breast density
+        and breast mass classification using mammographic images.
+      </p>
+      <p>
+        My broader research work involves medical image analysis across modalities such as
+        <strong>MRI, mammography and CT</strong>. I am interested in developing and evaluating AI-based
+        methods for disease detection, image classification and computer-aided diagnosis, with attention
+        to model performance, robustness and clinical relevance.
+      </p>
+      <p>
+        A notable part of my research journey is an international collaboration with
+        <strong>Prof. Uwe Aickelin, University of Melbourne</strong>, on AI-based optimization methods
+        for diabetic retinopathy diagnosis using retinal images.
+      </p>
+      <p>
+        In teaching, I emphasize critical thinking, problem-solving and research-driven learning.
+        I aim to connect theoretical foundations with practical applications and encourage students
+        to engage with emerging research challenges in computing and healthcare.
+      </p>
+    </section>
 
-    Looking ahead, my long-term vision is to advance AI systems that are technologically innovative, ethically sound, and capable of supporting early and reliable disease detection, enabling 
-    healthcare professionals to make informed decisions for conditions such as diabetic retinopathy, breast cancer, and respiratory illnesses. In teaching, I emphasize critical thinking, problem-solving, 
-    and research-driven learning, fostering a student-centric environment that bridges theory with practice and prepares students to contribute to the next generation of AI-driven solutions in medical imaging 
-    and healthcare.
+    <section id="research" class="section-card">
+      <p class="section-kicker">Research direction</p>
+      <h2>Research Interests & Expertise</h2>
+      <div class="research-grid">
+        <article class="research-item">
+          <div class="icon">⌁</div>
+          <h3>Medical Image Analysis</h3>
+          <p>AI-based analysis of MRI, mammograms, CT and other medical imaging data for disease detection and diagnosis.</p>
+        </article>
+        <article class="research-item">
+          <div class="icon">◈</div>
+          <h3>Deep Learning</h3>
+          <p>Development and evaluation of neural-network approaches, including CNNs, transfer learning and vision transformers.</p>
+        </article>
+        <article class="research-item">
+          <div class="icon">⌘</div>
+          <h3>Machine Learning</h3>
+          <p>Predictive modelling, classification and data-driven methods using established machine-learning techniques.</p>
+        </article>
+        <article class="research-item">
+          <div class="icon">✳</div>
+          <h3>Nature-Inspired Optimization</h3>
+          <p>Metaheuristic algorithm design and optimization, particularly for feature selection and model improvement.</p>
+        </article>
+        <article class="research-item">
+          <div class="icon">◎</div>
+          <h3>Computer-Aided Diagnosis</h3>
+          <p>Computational approaches to support the analysis of medical images and clinically relevant diagnostic tasks.</p>
+        </article>
+        <article class="research-item">
+          <div class="icon">▤</div>
+          <h3>Research & Teaching</h3>
+          <p>Research mentoring, applied problem-solving and student-centred learning in computer science and AI.</p>
+        </article>
+      </div>
+      <div class="tag-list">
+        <span class="tag">MRI</span>
+        <span class="tag">Mammography</span>
+        <span class="tag">CT Imaging</span>
+        <span class="tag">Medical Image Classification</span>
+        <span class="tag">Deep Learning</span>
+        <span class="tag">Vision Transformers</span>
+        <span class="tag">Transfer Learning</span>
+        <span class="tag">Feature Selection</span>
+        <span class="tag">Metaheuristic Optimization</span>
+      </div>
+      <p class="muted" style="margin-top:18px;font-size:.9rem">
+        Technical tools and platforms mentioned in my work include MATLAB, PyTorch, Keras and TensorFlow.
+      </p>
+    </section>
 
-    In teaching, I strive to cultivate critical thinking, problem-solving skills, and research-oriented learning. My approach bridges theoretical foundations with practical applications, fostering a student-centric 
-    environment that prepares learners to contribute to cutting-edge AI research in healthcare and beyond.
-     </p>
-  </section>
+    <section id="publications" class="section-card">
+      <p class="section-kicker">Research output</p>
+      <h2>Selected Journal Publications</h2>
+      <div class="publication-list">
 
-  <section id="expertise">
-    <h2>Research Interests & Expertise</h2>
-    <ul>
-      <li><strong>Deep Learning:</strong> Developing and implementing models in MATLAB, PyTorch, and Keras.</li>
-      <li><strong>Machine Learning:</strong> Hands-on expertise with MATLAB and TensorFlow for predictive modeling.</li>
-      <li><strong>Nature-Inspired Metaheuristic Algorithms:</strong> Designing and applying optimization algorithms for feature selection.</li>
-      <li><strong>Medical Image Analysis:</strong> Specialized in diagnostic applications using AI with medical imaging data.</li>
-    </ul>
-  </section>
+        <article class="publication">
+          <div class="publication-title">Deep Learning based Brain Tumor Diagnosis with Pre-trained and Self-Attention based Models using MRI Scans: A Systematic Literature Review</div>
+          <div class="publication-meta">Bindu Goyal, Rahul Hans, Sanjeev Kumar Sharma, Harpreet Singh (2026) · <em>Archives of Computational Methods in Engineering</em>, Springer.</div>
+          <div class="publication-links"><a href="https://doi.org/10.1007/s11831-026-10531-9" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-  <section id="publications">
-    <h2>Journal Publications</h2>
-    <ul>
+        <article class="publication">
+          <div class="publication-title">Mammographic Breast Mass Classification Using Fused Feature Sets with Random Walk and Mutation Aided Equilibrium Optimization Algorithm</div>
+          <div class="publication-meta">Rahul Hans, Navreet Kaur, Harpreet Singh · Manuscript submitted to journal.</div>
+        </article>
 
-      <li><strong>Deep Learning based Brain Tumor Diagnosis with Pre-trained and Self- Attention based Models using MRI Scans: A Systematic Literature Review</strong><br>
-      Bindu Goyal, Rahul Hans, Sanjeev Kumar Sharma, Harpreet Singh (2026), <em>Archives of Computational Methods in Engineering</em>, Springer. IF: 12.1 <br>
-      DOI: <a href="https://doi.org/10.1007/s11831-026-10531-9" target="_blank">10.1007/s44196-025-00772-0</a></li> 
-           
-      <li><strong>Mammographic Breast Mass Classification Using Fused Feature Sets with Random Walk and Mutation Aided Equilibrium Optimization Algorithm</strong><br>
-      Rahul Hans, Navreet Kaur, Harpreet Singh, <em>Submitted to Journal</em> <br>
-      </li>
-      
-      <li><strong>Transfer Learning for Cancer Diagnosis in Medical Images: A Compendious Study</strong><br>
-      Navreet Kaur, Rahul Hans (2025), <em>International Journal of Computational Intelligence Systems</em>, Springer. IF: 3.0 <br>
-      DOI: <a href="https://doi.org/10.1007/s44196-025-00772-0" target="_blank">10.1007/s44196-025-00772-0</a></li>
+        <article class="publication">
+          <div class="publication-title">Transfer Learning for Cancer Diagnosis in Medical Images: A Compendious Study</div>
+          <div class="publication-meta">Navreet Kaur, Rahul Hans (2025) · <em>International Journal of Computational Intelligence Systems</em>, Springer.</div>
+          <div class="publication-links"><a href="https://doi.org/10.1007/s44196-025-00772-0" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-      <li><strong>Optimized deep k-nearest neighbour’s based diabetic retinopathy diagnosis (ODeep-NN) using retinal images</strong><br>
-      Rahul Hans, Sanjeev Kumar Sharma, Uwe Aickelin (2024), <em>Health Information Science and Systems</em>, Springer. IF: 3.4 <br>
-      DOI: <a href="https://doi.org/10.1007/s13755-024-00282-x" target="_blank">10.1007/s13755-024-00282-x</a></li>
+        <article class="publication">
+          <div class="publication-title">Optimized deep k-nearest neighbour’s based diabetic retinopathy diagnosis (ODeep-NN) using retinal images</div>
+          <div class="publication-meta">Rahul Hans, Sanjeev Kumar Sharma, Uwe Aickelin (2024) · <em>Health Information Science and Systems</em>, Springer.</div>
+          <div class="publication-links"><a href="https://doi.org/10.1007/s13755-024-00282-x" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-      <li><strong>An augmentation aided concise CNN based architecture for COVID-19 diagnosis in real time</strong><br>
-      Balraj Preet Kaur, Harpreet Singh, Rahul Hans, et al. (2024), <em>Scientific Reports</em>, Nature Portfolio. IF: 4.6 <br>
-      DOI: <a href="https://doi.org/10.1038/s41598-024-51317-y" target="_blank">10.1038/s41598-024-51317-y</a></li>
+        <article class="publication">
+          <div class="publication-title">An augmentation aided concise CNN based architecture for COVID-19 diagnosis in real time</div>
+          <div class="publication-meta">Balraj Preet Kaur, Harpreet Singh, Rahul Hans, et al. (2024) · <em>Scientific Reports</em>, Nature Portfolio.</div>
+          <div class="publication-links"><a href="https://doi.org/10.1038/s41598-024-51317-y" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-      <li><strong>A Genetic algorithm aided hyper parameter optimization based ensemble model for respiratory disease prediction with Explainable AI</strong><br>
-      Balraj Preet Kaur, Harpreet Singh, Rahul Hans, et al. (2024), <em>PLOS ONE</em>. <br>
-      DOI: <a href="https://doi.org/10.1371/journal.pone.0308015" target="_blank">10.1371/journal.pone.0308015</a></li>
+        <article class="publication">
+          <div class="publication-title">A Genetic algorithm aided hyper parameter optimization based ensemble model for respiratory disease prediction with Explainable AI</div>
+          <div class="publication-meta">Balraj Preet Kaur, Harpreet Singh, Rahul Hans, et al. (2024) · <em>PLOS ONE</em>.</div>
+          <div class="publication-links"><a href="https://doi.org/10.1371/journal.pone.0308015" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-      <li><strong>Hybrid Biogeography-Based Optimization and Genetic Algorithm for Feature Selection in Mammographic Breast Density Classification</strong><br>
-      Rahul Hans, Harjot Kaur (2021), <em>International Journal of Image and Graphics</em>, World Scientific. ESCI/Scopus. <br>
-      DOI: <a href="https://doi.org/10.1142/S0219467821400076" target="_blank">10.1142/S0219467821400076</a></li>
+        <article class="publication">
+          <div class="publication-title">Hybrid Biogeography-Based Optimization and Genetic Algorithm for Feature Selection in Mammographic Breast Density Classification</div>
+          <div class="publication-meta">Rahul Hans, Harjot Kaur (2021) · <em>International Journal of Image and Graphics</em>, World Scientific.</div>
+          <div class="publication-links"><a href="https://doi.org/10.1142/S0219467821400076" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-      <li><strong>Hybrid binary Sine Cosine Algorithm and Ant Lion Optimization (SCALO) approaches for feature selection problem</strong><br>
-      Rahul Hans, Harjot Kaur (2020), <em>International Journal of Computational Materials Science and Engineering</em>, World Scientific. ESCI/Scopus. <br>
-      DOI: <a href="https://doi.org/10.1142/S2047684119500210" target="_blank">10.1142/S2047684119500210</a></li>
+        <article class="publication">
+          <div class="publication-title">Hybrid binary Sine Cosine Algorithm and Ant Lion Optimization (SCALO) approaches for feature selection problem</div>
+          <div class="publication-meta">Rahul Hans, Harjot Kaur (2020) · <em>International Journal of Computational Materials Science and Engineering</em>, World Scientific.</div>
+          <div class="publication-links"><a href="https://doi.org/10.1142/S2047684119500210" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-      <li><strong>Binary Multi-Verse Optimization (BMVO) Approaches for Feature Selection</strong><br>
-      Rahul Hans, Harjot Kaur (2020), <em>International Journal of Interactive Multimedia and Artificial Intelligence</em>, UNIR. IF: 3.4 <br>
-      DOI: <a href="https://doi.org/10.9781/ijimai.2019.07.004" target="_blank">10.9781/ijimai.2019.07.004</a></li>
+        <article class="publication">
+          <div class="publication-title">Binary Multi-Verse Optimization (BMVO) Approaches for Feature Selection</div>
+          <div class="publication-meta">Rahul Hans, Harjot Kaur (2020) · <em>International Journal of Interactive Multimedia and Artificial Intelligence</em>.</div>
+          <div class="publication-links"><a href="https://doi.org/10.9781/ijimai.2019.07.004" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-      <li><strong>Opposition-based Harris Hawks optimization algorithm for feature selection in breast mass classification</strong><br>
-      Rahul Hans, Harjot Kaur, Navreet Kaur (2020), <em>Journal of Interdisciplinary Mathematics</em>, Taylor & Francis. ESCI/Scopus. <br>
-      DOI: <a href="https://doi.org/10.1080/09720502.2020.1721670" target="_blank">10.1080/09720502.2020.1721670</a></li>
+        <article class="publication">
+          <div class="publication-title">Opposition-based Harris Hawks optimization algorithm for feature selection in breast mass classification</div>
+          <div class="publication-meta">Rahul Hans, Harjot Kaur, Navreet Kaur (2020) · <em>Journal of Interdisciplinary Mathematics</em>.</div>
+          <div class="publication-links"><a href="https://doi.org/10.1080/09720502.2020.1721670" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-      <li><strong>Opposition-Based Enhanced Grey Wolf Optimization Algorithm for Feature Selection in Breast Density Classification</strong><br>
-      Rahul Hans, Harjot Kaur (2020), <em>International Journal of Machine Learning and Computing</em>. <br>
-      DOI: <a href="https://doi.org/10.18178/ijmlc.2020.10.3.957" target="_blank">10.18178/ijmlc.2020.10.3.957</a></li>
+        <article class="publication">
+          <div class="publication-title">Opposition-Based Enhanced Grey Wolf Optimization Algorithm for Feature Selection in Breast Density Classification</div>
+          <div class="publication-meta">Rahul Hans, Harjot Kaur (2020) · <em>International Journal of Machine Learning and Computing</em>.</div>
+          <div class="publication-links"><a href="https://doi.org/10.18178/ijmlc.2020.10.3.957" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-      <li><strong>N-grams Based Supervised Machine Learning Model for Mobile Agent Platform Protection against Unknown Malicious Mobile Agents</strong><br>
-      Pallavi Bagga, Rahul Hans, Vipul Sharma (2017), <em>International Journal of Interactive Multimedia and Artificial Intelligence</em>, UNIR. IF: 3.4 <br>
-      DOI: <a href="https://doi.org/10.9781/ijimai.2017.03.013" target="_blank">10.9781/ijimai.2017.03.013</a></li>
+        <article class="publication">
+          <div class="publication-title">N-grams Based Supervised Machine Learning Model for Mobile Agent Platform Protection against Unknown Malicious Mobile Agents</div>
+          <div class="publication-meta">Pallavi Bagga, Rahul Hans, Vipul Sharma (2017) · <em>International Journal of Interactive Multimedia and Artificial Intelligence</em>.</div>
+          <div class="publication-links"><a href="https://doi.org/10.9781/ijimai.2017.03.013" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-      <li><strong>QoS based Web Service Selection and Multi-Criteria Decision Making Methods</strong><br>
-      Pallavi Bagga, Rahul Hans, Aarchit Joshi(2019), <em>International Journal of Interactive Multimedia and Artificial Intelligence</em>, UNIR. IF: 3.4 <br>
-      DOI: <a href="https://dl.acm.org/doi/10.1145/3095797" target="_blank">10.9781/ijimai.2017.12.001</a></li>
-     
-      <li><strong>A Biological Immune System (BIS) inspired Mobile Agent Platform (MAP) security architecture</strong><br>
-      Pallavi Bagga, Rahul Hans, Vipul Sharma (2017), <em>Expert Systems with Applications</em>, Elsevier. IF: 8.5 <br>
-      DOI: <a href="https://doi.org/10.1016/j.eswa.2016.10.062" target="_blank">10.1016/j.eswa.2016.10.062</a></li>
+        <article class="publication">
+          <div class="publication-title">QoS based Web Service Selection and Multi-Criteria Decision Making Methods</div>
+          <div class="publication-meta">Pallavi Bagga, Rahul Hans, Aarchit Joshi (2019) · <em>International Journal of Interactive Multimedia and Artificial Intelligence</em>.</div>
+          <div class="publication-links"><a href="https://doi.org/10.9781/ijimai.2017.12.001" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-      <li><strong>Mobile Agents System Security: A Systematic Survey</strong><br>
-      Pallavi Bagga, Rahul Hans(2017), <em>ACM Computing Surveys</em>, ACM Journals  IF: 28 <br>
-      DOI: <a href="https://dl.acm.org/doi/10.1145/3095797" target="_blank">10.1145/3095797</a></li>
-      
-    </ul>
-  </section>
+        <article class="publication">
+          <div class="publication-title">A Biological Immune System (BIS) inspired Mobile Agent Platform (MAP) security architecture</div>
+          <div class="publication-meta">Pallavi Bagga, Rahul Hans, Vipul Sharma (2017) · <em>Expert Systems with Applications</em>, Elsevier.</div>
+          <div class="publication-links"><a href="https://doi.org/10.1016/j.eswa.2016.10.062" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-  <section id="conferences">
-    <h2>Conference Articles</h2>
-    <ul>
-      <li><strong>Harnessing Machine Learning Classifiers as Fitness Functions in Metaheuristic-Based Feature Selection for Mammographic Breast Cancer Classification <span style="color: #FF0000;">(Best Paper Award)</span></strong><br>
-      Navreet Kaur, Rahul Hans (2025), <em>International Conference on Innovations in Communication, Computing and Sciences (ICCS-2025)</em>. Accepted.</li>
+        <article class="publication">
+          <div class="publication-title">Mobile Agents System Security: A Systematic Survey</div>
+          <div class="publication-meta">Pallavi Bagga, Rahul Hans (2017) · <em>ACM Computing Surveys</em>, ACM.</div>
+          <div class="publication-links"><a href="https://doi.org/10.1145/3095797" target="_blank" rel="noopener noreferrer">View DOI</a></div>
+        </article>
 
-      <li><strong>Noise Reduction in Brain MRI Images: A Gaussian Filtering Approach to Enhance Deep Learning Models for Classification</strong><br>
-      Bindu Goyal, Rahul Hans, Sanjeev Kumar Sharma (2025), <em>International Conference on Electronics, AI and Computing (EAIC-2025)</em>. Published.</li>
+      </div>
+    </section>
 
-      <li><strong>Breast Mass Pattern Classification using Vision Transformers (ViTs) with varied Optimizers</strong><br>
-      Rahul Hans, Navreet Kaur (2024), <em>International Conference on Healthcare Innovation and Smart Systems (ICHISS-2024)</em>. Accepted.</li>
-   
-      <li><strong>Machine Learning Algorithms for Prediction of COVID-19 in Early Stages Using Explainable AI Approach</strong><br>
-      Balraj Preet Kaur, Harpreet Singh, Rahul Hans, Sanjeev Kumar Sharma (2024), <em>World Conference on Artificial Intelligence: Advances and Applications (WCAIAA-2024)</em>. Published.</li>
+    <section id="conferences" class="section-card">
+      <p class="section-kicker">Academic contributions</p>
+      <h2>Conference Articles</h2>
+      <ol class="conference-list">
+        <li><strong>Harnessing Machine Learning Classifiers as Fitness Functions in Metaheuristic-Based Feature Selection for Mammographic Breast Cancer Classification</strong> — Navreet Kaur, Rahul Hans (2025), ICCS-2025. <span class="status">Best Paper Award</span> <span class="muted">Accepted.</span></li>
+        <li><strong>Noise Reduction in Brain MRI Images: A Gaussian Filtering Approach to Enhance Deep Learning Models for Classification</strong> — Bindu Goyal, Rahul Hans, Sanjeev Kumar Sharma (2025), EAIC-2025. <span class="muted">Published.</span></li>
+        <li><strong>Breast Mass Pattern Classification using Vision Transformers (ViTs) with varied Optimizers</strong> — Rahul Hans, Navreet Kaur (2024), ICHISS-2024. <span class="muted">Accepted.</span></li>
+        <li><strong>Machine Learning Algorithms for Prediction of COVID-19 in Early Stages Using Explainable AI Approach</strong> — Balraj Preet Kaur, Harpreet Singh, Rahul Hans, Sanjeev Kumar Sharma (2024), WCAIAA-2024. <span class="muted">Published.</span></li>
+        <li><strong>Performance Evaluation of Various Nature-Inspired Metaheuristic Algorithms for Feature Selection in Breast Mass Classification</strong> — Rahul Hans, Harjot Kaur (2021), CIET-2021. <span class="muted">Presented and published.</span></li>
+        <li><strong>Improved Local Search Based Grey Wolf Optimization for Feature Selection</strong> — Rahul Hans, Harjot Kaur (2020), CIMS-2020, Springer. <span class="muted">Presented and published.</span></li>
+        <li><strong>Quasi-opposition-based multi-verse optimization algorithm for feature selection</strong> — Rahul Hans, Harjot Kaur (2019), IC4S-2019, Springer. <span class="muted">Published.</span></li>
+        <li><strong>Feature Selection Using Metaheuristic Algorithms: Concept, Applications and Population Based Comparison</strong> — Rahul Hans, Harjot Kaur (2020), ComPE-2020, IEEE. <span class="muted">Published.</span></li>
+        <li><strong>From Code to Sustainability: The Impact of Computer Science in Advancing Sustainable Development</strong> — Sanjeev Kumar Sharma, Rahul Hans (2025), <em>Role of Science and Technology for Sustainable Future</em>, Volume 2.</li>
+      </ol>
+    </section>
 
-      <li><strong>Performance Evaluation of Various Nature-Inspired Metaheuristic Algorithms for Feature Selection in Breast Mass Classification</strong><br>
-      Rahul Hans, Harjot Kaur (2021), <em>International Conference on Contemporary Issues in Engineering and Technology (CIET-2021)</em>. Presented and Published.</li>
+    <section id="collaboration" class="section-card">
+      <p class="section-kicker">Global research engagement</p>
+      <h2>International Collaboration</h2>
+      <p>
+        I have collaborated with <strong>Prof. Uwe Aickelin</strong>, Dean of the School of Computing
+        and Information Systems, University of Melbourne, Australia. Our work developed AI-based
+        optimization methods for diabetic retinopathy diagnosis from retinal images and was published
+        in <em>Health Information Science and Systems</em> (Springer).
+      </p>
+      <div class="collab">
+        <h3>Research interests open to collaboration</h3>
+        <p class="muted">AI for medical image analysis · MRI, mammography and CT imaging · Deep learning and vision transformers · Machine learning optimization · Computer-aided diagnosis</p>
+      </div>
+    </section>
 
-      <li><strong>Improved Local Search Based Grey Wolf Optimization for Feature Selection</strong><br>
-      Rahul Hans, Harjot Kaur (2020), <em>International Conference on Industrial and Manufacturing Systems (CIMS-2020)</em>, Springer. Presented and Published.</li>
+    <section id="downloads" class="section-card">
+      <p class="section-kicker">Documents</p>
+      <h2>Downloads</h2>
+      <div class="download-row">
+        <div>
+          <strong>Curriculum Vitae</strong>
+          <small>Word document. Keep the filename below in your repository.</small>
+        </div>
+        <a class="download-btn" href="Curriculum%20Vitae12.docx" download>Download CV</a>
+      </div>
+    </section>
 
-      <li><strong>Quasi-opposition-based multi-verse optimization algorithm for feature selection</strong><br>
-      Rahul Hans, Harjot Kaur (2019), <em>International Conference on Computing, Communications, and Cyber-Security (IC4S-2019)</em>, Springer. Published.</li>
+    <section id="contact" class="section-card">
+      <p class="section-kicker">Connect</p>
+      <h2>Contact</h2>
+      <div class="two-col">
+        <div class="info-panel">
+          <h3>Academic affiliation</h3>
+          <p>Department of Computer Science & Engineering<br>DAV University<br>Jalandhar, Punjab, India</p>
+        </div>
+        <div class="info-panel">
+          <h3>Email</h3>
+          <p><a href="mailto:rahulhans@gmail.com">rahulhans@gmail.com</a></p>
+          <p><a href="https://in.linkedin.com/in/dr-rahul-hans-765779229" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></p>
+        </div>
+      </div>
+    </section>
 
-      <li><strong>Feature Selection Using Metaheuristic Algorithms: Concept, Applications and Population Based Comparison</strong><br>
-      Rahul Hans, Harjot Kaur (2020), <em>International Conference on Computational Performance Evaluation (ComPE-2020)</em>, IEEE. Published.</li>
-
-      <li><strong>From Code to Sustainability: The Impact of Computer Science in Advancing Sustainable Development</strong><br>
-      Sanjeev Kumar Sharma, Rahul Hans (2025), <em>Role of Science and Technology for Sustainable Future</em>.Volume 2- Applied Sciences and Technologies</li>
-    </ul>
-  </section>
-
-  <section id="collaboration">
-    <h2>International Collaboration</h2>
-    <p>
-      I have collaborated with <strong>Prof. Uwe Aickelin</strong>, Dean of the School of Computing and Information Systems,
-      University of Melbourne, Australia. Together, we developed advanced AI-based optimization methods to 
-      significantly improve <strong>diabetic retinopathy diagnosis</strong> from retinal images, published in 
-      <em>Health Information Science and Systems (Springer)</em>.
-    </p>
-  </section>
-
-  <section id="downloads">
-    <h2>Downloads</h2>
-    <ul>
-      <li><a href="Curriculum Vitae12.docx" download>Download Resume (PDF)</a></li>
-    </ul>
-  </section>
+  </main>
 
   <footer>
-    <p>© 2025 Dr. Rahul Hans | Academic Portfolio Website</p>
-    <p> Mail me: rahulhans@gmail.com</p>
-    <p>Last Updated on Jan 03, 2026</p>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Dr. Rahul Hans · Academic & Research Portfolio</span>
+      <span>Associate Professor, DAV University, Jalandhar</span>
+    </div>
   </footer>
 
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
